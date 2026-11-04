@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bin Locations | SmartBin</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        .location-content {
+            padding: 25px;
+        }
+
+        .map-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        #binMap {
+            height: 500px;
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .map-description {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="location-content">
+
+        <h1>Bin Locations</h1>
+
+        <p class="map-description">
+            Monitor SmartBin locations around Brindavan College of Engineering.
+        </p>
+
+        <div class="map-container">
+            <h3>College Campus Map</h3>
+            <div id="binMap"></div>
+        </div>
+
+    </div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="firestore-sync.js"></script>
+    <script src="locations.js"></script>
+
+</body>
+</html>

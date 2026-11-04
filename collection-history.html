@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection History | SmartBin</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .collection-content {
+            padding: 25px;
+        }
+
+        .collection-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .collection-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .collection-form select,
+        .collection-form button {
+            padding: 11px;
+            border-radius: 7px;
+            border: 1px solid #ddd;
+        }
+
+        .collection-form button {
+            background: #15803d;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        .collection-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .collection-table th,
+        .collection-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .collection-table th {
+            background: #f0fdf4;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        @media(max-width: 600px) {
+            .collection-form select,
+            .collection-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="collection-content">
+
+        <h1>Collection History</h1>
+        <p>Manage and monitor waste collection activities.</p>
+
+        <section class="collection-card">
+            <h3>Record New Collection</h3>
+
+            <form id="collectionForm" class="collection-form">
+                <select id="collectionBin" required>
+                    <option value="">Select a Bin</option>
+                </select>
+
+                <button type="submit">Record Collection</button>
+            </form>
+        </section>
+
+        <section class="collection-card">
+            <h3>Previous Collections</h3>
+
+            <p id="collectionCount">Total Collections: 0</p>
+
+            <div class="table-wrapper">
+                <table class="collection-table">
+                    <thead>
+                        <tr>
+                            <th>Bin ID</th>
+                            <th>Location</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="collectionTable"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyCollectionMessage">
+                No collection records available yet.
+            </p>
+        </section>
+
+    </main>
+   <script type="module" src="auth.js"></script>
+<script src="script.js"></script>
+<script type="module" src="firestore-sync.js"></script>
+<script type="module" src="collection-history.js"></script>
+
+</body>
+</html>

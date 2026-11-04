@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | SmartBin</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">♻</span>
+            <h2>SmartBin</h2>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="all-bins.html" class="nav-link">All Bins</a>
+                <a href="locations.html" class="nav-link">Bin Locations</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="collection-history.html" class="nav-link">Collection History</a>
+                <a href="notifications.html" class="nav-link">Notifications</a>
+                <a href="#" class="nav-link" id="logoutBtn">Logout</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link">⚙ Settings</a>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Analytics</h1>
+                <p>Monitor waste levels and understand bin performance.</p>
+            </div>
+
+            <div class="topbar-right">
+                <span>● System Online</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Bins</p>
+                <h2 id="analyticsTotal">0</h2>
+                <small>Registered bins</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Waste Level</p>
+                <h2 id="averageLevel">0%</h2>
+                <small>Across online bins</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Full Bins</p>
+                <h2 id="fullCount">0</h2>
+                <small>Collection required</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Offline Bins</p>
+                <h2 id="offlineCount">0</h2>
+                <small>Connection unavailable</small>
+            </div>
+
+        </section>
+
+        <!-- Current Analytics -->
+        <section class="analytics-grid">
+
+            <div class="chart-card">
+                <h3>Waste Level Distribution</h3>
+                <p>Current status of online bins</p>
+                <div class="chart-container">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Bin Connectivity</h3>
+                <p>Online vs offline bins</p>
+                <div class="chart-container">
+                    <canvas id="connectivityChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Historical Analytics -->
+        <section class="chart-card history-card">
+
+            <div class="section-header">
+                <div>
+                    <h3>Historical Waste-Level Trends</h3>
+                    <p>Illustrative demo history until sensor readings are connected</p>
+                </div>
+            </div>
+
+            <div class="chart-container history-chart">
+                <canvas id="historyChart"></canvas>
+            </div>
+
+            <p class="history-note" id="historyNote">
+                Demo data is illustrative and is not actual sensor history.
+            </p>
+
+        </section>
+
+        <footer>
+            SmartBin © 2026 | IoT-Based Smart Waste Level Monitoring System
+        </footer>
+
+    </main>
+</div>
+<script src="script.js"></script>
+
+<script type="module" src="auth.js"></script>
+<script type="module" src="firestore-sync.js"></script>
+<script type="module" src="analytics.js"></script>
+
+</body>
+</html>

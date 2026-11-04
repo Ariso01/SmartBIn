@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Bins | SmartBin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">♻</span>
+            <h2>SmartBin</h2>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="all-bins.html" class="nav-link">All Bins</a>
+                <a href="locations.html" class="nav-link">Bin Locations</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+                <a href="collection-history.html" class="nav-link">Collection History</a>
+                <a href="notifications.html" class="nav-link">Notifications</a>
+                <a href="#" class="nav-link" id="logoutBtn">Logout</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link">⚙ Settings</a>
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>All Smart Bins</h1>
+                <p>Manage and monitor your registered bins.</p>
+            </div>
+        </header>
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Bin Management</h2>
+                    <p id="binCount">Loading bins...</p>
+                </div>
+
+                <button id="addBinBtn">+ Add New Bin</button>
+            </div>
+
+            <div class="bin-controls">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by bin ID or location..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="normal">Normal</option>
+                    <option value="warning">Nearly Full</option>
+                    <option value="full">Full</option>
+                    <option value="offline">Offline</option>
+                </select>
+            </div>
+
+            <form id="binForm" class="bin-form" hidden>
+
+                <h3 id="formTitle">Add New Bin</h3>
+
+                <label for="binId">Bin ID</label>
+                <input id="binId" type="text" placeholder="BIN-007" required>
+
+                <label for="binLocation">Location</label>
+                <input id="binLocation" type="text"
+                    placeholder="College Canteen" required>
+
+                <label for="binLevel">Waste Level (%)</label>
+                <input id="binLevel" type="number"
+                    min="0" max="100" value="0" required>
+
+                <label class="online-option">
+                    <input id="binOnline" type="checkbox" checked>
+                    Bin is online
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveBinBtn">Save Bin</button>
+                    <button type="button" id="cancelBtn" class="cancel-btn">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bin ID</th>
+                            <th>Location</th>
+                            <th>Waste Level</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="allBinsTable"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" hidden>No bins found.</p>
+
+        </section>
+
+        <footer>
+            SmartBin © 2026 | IoT-Based Smart Waste Level Monitoring System
+        </footer>
+
+    </main>
+
+</div>
+
+<script type="module" src="auth.js"></script>  
+<script src="script.js"></script>
+<script type="module" src="firestore-sync.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | SmartBin</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .notification-content {
+            padding: 25px;
+        }
+
+        .notification-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #f59e0b;
+        }
+
+        .notification-card.full {
+            border-left-color: #dc2626;
+        }
+
+        .notification-card.offline {
+            border-left-color: #64748b;
+        }
+
+        .notification-card.resolved {
+            border-left-color: #16a34a;
+        }
+
+        .notification-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .notification-card p {
+            margin: 5px 0;
+            color: #64748b;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .notification-actions button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            background: #15803d;
+            color: white;
+        }
+
+        .notification-actions .secondary {
+            background: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="notification-content">
+
+        <h1>Notifications</h1>
+        <p>Monitor important SmartBin alerts.</p>
+
+        <div class="notification-actions">
+            <button id="enableNotifications">
+                Enable Browser Notifications
+            </button>
+
+            <button id="clearNotifications" class="secondary">
+                Clear History
+            </button>
+        </div>
+
+        <h3 id="alertCount">Notifications: 0</h3>
+
+        <div id="notificationList"></div>
+
+        <p id="emptyMessage">
+            No notifications available.
+        </p>
+
+    </main>
+    <script type="module" src="auth.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="firestore-sync.js"></script>
+    <script src="notifications.js"></script>
+
+</body>
+</html>
